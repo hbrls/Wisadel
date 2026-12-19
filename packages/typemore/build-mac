@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -eu
+
+cd "$(dirname "$0")"
+
+pyinstaller --clean --noconfirm build.spec
+
+if [ -d "dist/TypeMore" ]; then
+  rm -rf "dist/TypeMore"
+fi
+
+printf '%s\n' "构建完成：dist/TypeMore.app"
